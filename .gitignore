@@ -1,0 +1,4 @@
+*.exe
+*.o
+test_hal
+test_hal_sanitized
