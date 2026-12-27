@@ -1,4 +1,8 @@
+# Executables
 *.exe
 *.o
 test_hal
 test_hal_sanitized
+
+# IDE settings
+.vscode/
