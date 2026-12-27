@@ -2,7 +2,7 @@
 
 A lightweight register abstraction layer written in C99, featuring a simulated GPIO peripheral.
 
-**Author:** Yousef Rami
+**Author:** Yousef Rami  
 **GitHub:** [youseframimohamed](https://github.com/youseframimohamed)
 
 ## Overview
@@ -35,32 +35,32 @@ It demonstrates fundamental embedded C concepts, including:
 
 ```text
 c-register-hal/
-├── include/
-│   ├── gpio.h
-│   ├── gpio_regs.h
-│   ├── reg_access.h
-│   └── reg_bits.h
-├── src/
-│   ├── gpio.c
-│   └── reg_access.c
-├── tests/
-│   └── test_hal.c
-├── .gitignore
-├── Makefile
-└── README.md
+|-- include/
+|   |-- gpio.h
+|   |-- gpio_regs.h
+|   |-- reg_access.h
+|   `-- reg_bits.h
+|-- src/
+|   |-- gpio.c
+|   `-- reg_access.c
+|-- tests/
+|   `-- test_hal.c
+|-- .gitignore
+|-- Makefile
+`-- README.md
 ```
 
 ## Hardware Model
 
 The project uses a simulated GPIO register block containing three 32-bit registers:
 
-| Register | Description |
-|---|---|
-| CTRL | Configures GPIO pin modes |
-| STATUS | Represents GPIO status flags |
-| DATA | Stores GPIO input/output data |
+| Register | Offset | Bits | Description |
+|---|---:|---:|---|
+| CTRL | `0x00` | `0..31` | Configures GPIO pin modes |
+| STATUS | `0x04` | Reserved | Reserved register |
+| DATA | `0x08` | `0..31` | Stores GPIO input/output levels |
 
-Each bit represents one GPIO pin, allowing the peripheral to model 32 independent pins.
+Each bit in `CTRL` and `DATA` represents one GPIO pin, allowing the peripheral to model 32 independent pins.
 
 The register structure uses `volatile` members to represent hardware register access semantics.
 
@@ -125,24 +125,15 @@ mingw32-make test
 
 ## Sanitizer Testing
 
-The project has been tested with AddressSanitizer and UndefinedBehaviorSanitizer on Ubuntu.
-
-To build the sanitizer-enabled test executable:
-
-```bash
-gcc -std=c99 -Wall -Wextra -Wpedantic -Werror \
--fsanitize=address,undefined \
--fno-omit-frame-pointer -g \
--Iinclude \
-src/reg_access.c src/gpio.c tests/test_hal.c \
--o test_hal_sanitized
-```
+AddressSanitizer and UndefinedBehaviorSanitizer testing is supported on Linux/WSL.
 
 Run:
 
 ```bash
-./test_hal_sanitized
+make sanitize
 ```
+
+MinGW does not support this Makefile target in the current setup.
 
 ## Test Coverage
 
@@ -158,6 +149,8 @@ The test suite covers:
 - All 32 GPIO pins.
 
 The test suite currently contains eight test groups.
+
+Tests use the C `assert` macro for verification. Defining `NDEBUG` disables assertions, so the test suite must be compiled without `NDEBUG`.
 
 ## Design Limitations
 
