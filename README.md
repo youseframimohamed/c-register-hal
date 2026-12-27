@@ -66,6 +66,41 @@ The register structure uses `volatile` members to represent hardware register ac
 
 **Note:** This project uses simulated registers in host memory. It is not connected to physical hardware.
 
+## Software Architecture
+
+The project is organised into four layers:
+
+```text
++--------------------------------+
+|          Application           |
++--------------------------------+
+                |
+                v
++--------------------------------+
+|       GPIO Driver (gpio.c)     |
++--------------------------------+
+                |
+                v
++--------------------------------+
+|       Register Helpers         |
+|         (reg_access.c)         |
++--------------------------------+
+                |
+                v
++--------------------------------+
+|          Register Map          |
+|         (gpio_regs.h)          |
+|      Volatile Register Block   |
++--------------------------------+
+```
+
+Each layer has a distinct responsibility:
+
+- **Application:** Uses the public GPIO interface.
+- **GPIO Driver:** Implements GPIO configuration and digital I/O.
+- **Register Helpers:** Provides reusable register bit-field operations.
+- **Register Map:** Defines the simulated GPIO register structure.
+
 ## API Overview
 
 ### Register Operations
