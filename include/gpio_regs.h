@@ -6,16 +6,20 @@
 /*
  * Simulated GPIO register block.
  *
- * Each register is 32 bits wide.
- * The structure represents a simplified memory-mapped
- * GPIO peripheral.
+ * In real memory-mapped hardware, register values may change outside
+ * normal program execution.
+ *
+ * The volatile qualifier tells the compiler to perform actual reads
+ * and writes instead of optimising accesses away or caching values.
+ *
+ * volatile does not guarantee atomicity or provide interrupt/thread
+ * protection. Appropriate synchronisation may still be required.
  */
 typedef struct
 {
-    volatile uint32_t CTRL;    /* 0x00: GPIO pin mode control */
-    volatile uint32_t STATUS;  /* 0x04: GPIO status flags */
-    volatile uint32_t DATA;    /* 0x08: GPIO input/output data */
-
+    volatile uint32_t CTRL;
+    volatile uint32_t STATUS;
+    volatile uint32_t DATA;
 } GPIO_TypeDef;
 
-#endif /* GPIO_REGS_H */
+#endif
